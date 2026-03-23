@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background-color: #0d0d0f;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1);   opacity: 1; }
+  80%  { transform: translateY(-180px) scale(1.2); opacity: 0.8; }
+  100% { transform: translateY(-220px) scale(0.8); opacity: 0; }
+}
+
+@keyframes bpmPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.95); }
+}
+
+@keyframes barGrow {
+  from { width: 0%; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.floater {
+  position: fixed;
+  bottom: 120px;
+  pointer-events: none;
+  font-size: 1.6rem;
+  animation: floatUp 2.2s ease-out forwards;
+  z-index: 100;
+}
+
+.bpm-pulse {
+  animation: bpmPulse 0.5s ease-in-out infinite;
+}
+
+.bar-grow {
+  animation: barGrow 0.8s ease-out;
+}
+
+.vibe-panel {
+  animation: fadeSlideUp 0.25s ease-out;
+}
